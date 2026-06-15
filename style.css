@@ -1,0 +1,138 @@
+:root {
+    --primary: #2563eb;
+    --dark: #1e293b;
+    --light: #f8fafc;
+    --text: #805353;
+}
+
+body { font-family: sans-serif; line-height: 1.6; color: var(--text); margin: 0; background: white; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+
+nav { background: #334155; border-bottom: 1px solid #ddd; position: sticky; top: 0; }
+.nav-content { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; }
+nav ul { display: flex; list-style: none; gap: 20px; }
+nav a { text-decoration: none; color: var(--light); font-weight: bold; }
+nav a.active { color: lightblue; }
+/* Navigation Hover Effects */
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease; /* Smooth color change */
+}
+
+/* Change text color on hover */
+nav a:hover {
+    color: var(--primary);
+}
+
+/* Optional: Animated Underline Effect */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary);
+    transition: width 0.3s ease; /* Animate the line growing */
+}
+
+nav a:hover::after {
+    width: 100%; /* Line stretches to full width on hover */
+}
+
+/* Keep the active page highlighted */
+
+
+nav a.active::after {
+    width: 100%; /* Keep underline visible for the current page */
+}
+
+.hero {
+    background: var(--dark);
+    color: white;
+    padding: 100px 20px;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap; 
+}
+
+.hero-image-container {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 50%; 
+    border: 5px solid var(--primary); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.hero-text {
+    text-align: left; 
+}
+
+
+.hero h1 {
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+}
+
+.tagline {
+    font-size: 1.4rem;
+    opacity: 0.8;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+@media (max-width: 600px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text {
+        text-align: center;
+    }
+}
+.tagline { font-size: 1.2rem; opacity: 0.8; }
+
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.project-card { border: 1px solid #eee; border-radius: 8px; overflow: hidden; padding-bottom: 15px; }
+.project-card img { width: 100%; height: 200px; object-fit: cover; }
+.project-card h3, .project-card p { padding: 0 15px; }
+.project-card:hover{transform:translateY(5px);}
+
+.btn { background: var(--primary); color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; border: none; }
+.content-page { padding-top: 50px; background-color: #f4f4f6;border-radius: 0.4rem;box-shadow: 0 4px 10px rgba(0,0,0,0.3);margin-top: 30px;padding: 5%;}
+.exp-item { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; }
+footer {
+    background-color: var(--dark); 
+    color: #ffffff;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px; 
+    border-top: 4px solid var(--primary); 
+}
